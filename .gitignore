@@ -1,0 +1,8 @@
+.env
+.env.*
+*.bak
+*.ru-backup
+*.ru-skills-backup
+*.log
+*.tmp
+untranslated-skills.json
