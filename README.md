@@ -24,17 +24,19 @@
 
 ---
 
-## Установка на новый ПК
+## Установка на новый ПК (одной командой)
 
-### Вариант 1: из архива (для приватного репозитория)
-1. Откройте этот репозиторий на GitHub, нажмите **Code → Download ZIP** и распакуйте папку.
-2. Запустите **`install.cmd`** двойным кликом (или `powershell -NoProfile -ExecutionPolicy Bypass -File .\install-all.ps1`).
-3. Закройте Antigravity (если она была открыта) и запустите её снова через ярлык.
+Откройте **PowerShell** на Windows и выполните:
 
-### Вариант 2: одной командой (через GitHub CLI или если репозиторий публичный)
 ```powershell
-gh repo clone igorvolkov13072000-star/antigravity-ru-bundle "$env:TEMP\agy-ru"; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\agy-ru\install-all.ps1"
+irm https://raw.githubusercontent.com/igorvolkov13072000-star/antigravity-ru-bundle/main/install-all.ps1 | iex
 ```
+
+После завершения закройте Antigravity (если она была открыта) и запустите её снова через ярлык.
+
+### Или установка из архива (двойным кликом)
+1. Нажмите **Code → Download ZIP** и распакуйте папку.
+2. Запустите **`install.cmd`** двойным кликом (или `powershell -NoProfile -ExecutionPolicy Bypass -File .\install-all.ps1`).
 
 ---
 
