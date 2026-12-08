@@ -124,6 +124,23 @@ $dynPatch = @"
       if ((cm = trimmed.match(/^Allow\s+(.+?)(\?)?$/i)) && cm[1].length <= 120) {
         return 'Разрешить ' + cm[1].trim() + (cm[2] || '');
       }
+      if ((cm = trimmed.match(/^(\d+)\s+browser\s+steps?$/i))) {
+        return cm[1] + ' ' + selectPluralForm(cm[1], ['шаг браузера', 'шага браузера', 'шагов браузера']);
+      }
+      if ((cm = trimmed.match(/^Using\s+browser\s*(?:·|\u00b7)\s*(.+)$/i))) {
+        return 'Использую браузер · ' + cm[1].trim();
+      }
+      if ((cm = trimmed.match(/^Open\s+(https?:\/\/\S+.*)$/i))) {
+        return 'Открыть ' + cm[1].trim();
+      }
+      if ((cm = trimmed.match(/^Navigate\s+to\s+(https?:\/\/\S+.*)$/i))) {
+        return 'Перейти на ' + cm[1].trim();
+      }
+      if ((cm = trimmed.match(/^Click\s+("[^"]+"|'[^']+')(\s+.+)?$/i))) {
+        let rest = cm[2] ? cm[2] : '';
+        rest = rest.replace(/^\s+on\s+(https?:\/\/\S+)/i, ' на $1').replace(/^\s+to\s+navigate\s+to\s+/i, ' для перехода на ');
+        return 'Нажать ' + cm[1] + rest;
+      }
     }
     /* ANTIGRAVITY_CONFIRM_RU_END */
 "@
