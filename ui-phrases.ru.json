@@ -1,8 +1,15 @@
 {
   "Yes, allow this time": "Да, разрешить в этот раз",
+  "Yes, allow once": "Да, разрешить один раз",
   "Yes, and always allow": "Да, и всегда разрешать",
+  "Always allow": "Всегда разрешать",
+  "Always allow in this conversation": "Всегда разрешать в этом диалоге",
+  "Allow this time": "Разрешить в этот раз",
   "in this conversation": "в этом диалоге",
   "No (tell the agent what to do instead)": "Нет (укажите агенту, что делать вместо этого)",
   "(tell the agent what to do instead)": "(укажите агенту, что делать вместо этого)",
-  "tell the agent what to do instead": "укажите агенту, что делать вместо этого"
+  "tell the agent what to do instead": "укажите агенту, что делать вместо этого",
+  "Appearance settings": "Настройки внешнего вида",
+  "Open more actions menu": "Открыть меню действий",
+  "Dismiss alert": "Закрыть уведомление"
 }
