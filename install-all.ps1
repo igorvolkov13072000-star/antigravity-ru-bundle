@@ -22,7 +22,7 @@ New-Item -ItemType Directory -Path $skillsDst -Force | Out-Null
 
 $hasLocalFiles = Test-Path (Join-Path $here 'skills-descriptions.ru.json')
 if ($hasLocalFiles) {
-    foreach ($f in 'skills-descriptions.ru.json', 'skills-headings.ru.json', 'sync-skills-ru.ps1', 'uninstall-skills-ru.ps1', 'uninstall-antigravity-all.ps1', 'install-all.ps1', 'install.cmd') {
+    foreach ($f in 'skills-descriptions.ru.json', 'skills-headings.ru.json', 'ui-phrases.ru.json', 'sync-skills-ru.ps1', 'uninstall-skills-ru.ps1', 'uninstall-antigravity-all.ps1', 'install-all.ps1', 'install.cmd') {
         $src = Join-Path $here $f
         if (Test-Path $src) { Copy-Item $src (Join-Path $skillsDst $f) -Force }
     }
@@ -36,7 +36,7 @@ if ($hasLocalFiles) {
         Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/$RepoSlug/zip/refs/heads/main" -OutFile $tmpZip
         Expand-Archive -LiteralPath $tmpZip -DestinationPath $tmpExt -Force
         $inner = Get-ChildItem -LiteralPath $tmpExt -Directory | Select-Object -First 1
-        foreach ($f in 'skills-descriptions.ru.json', 'skills-headings.ru.json', 'sync-skills-ru.ps1', 'uninstall-skills-ru.ps1', 'uninstall-antigravity-all.ps1', 'install-all.ps1', 'install.cmd') {
+        foreach ($f in 'skills-descriptions.ru.json', 'skills-headings.ru.json', 'ui-phrases.ru.json', 'sync-skills-ru.ps1', 'uninstall-skills-ru.ps1', 'uninstall-antigravity-all.ps1', 'install-all.ps1', 'install.cmd') {
             $src = Join-Path $inner.FullName $f
             if (Test-Path $src) { Copy-Item $src (Join-Path $skillsDst $f) -Force }
         }
