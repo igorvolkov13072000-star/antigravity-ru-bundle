@@ -22,7 +22,9 @@ if (Test-Path $customPath) {
     $custom = $ser.DeserializeObject([IO.File]::ReadAllText($customPath, $utf8))
     $descObj = $ser.DeserializeObject([IO.File]::ReadAllText((Join-Path $here 'skills-descriptions.ru.json'), $utf8))
     $headObj = $ser.DeserializeObject([IO.File]::ReadAllText((Join-Path $here 'skills-headings.ru.json'), $utf8))
-    foreach ($k in @($descObj.Keys) + @($headObj.Keys)) {
+    $uiPath  = Join-Path $here 'ui-phrases.ru.json'
+    $uiKeys  = if (Test-Path $uiPath) { @($ser.DeserializeObject([IO.File]::ReadAllText($uiPath, $utf8)).Keys) } else { @() }
+    foreach ($k in @($descObj.Keys) + @($headObj.Keys) + $uiKeys) {
         if ($custom.ContainsKey($k)) { [void]$custom.Remove($k) }
     }
     if ($custom.Count -eq 0) {
