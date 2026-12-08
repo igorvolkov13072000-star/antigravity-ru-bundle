@@ -65,9 +65,10 @@ $custom   = Read-JsonDict $customPath
 $baseRu   = Read-JsonDict $baseRuPath
 $descDict = Read-JsonDict (Join-Path $here 'skills-descriptions.ru.json')
 $headDict = Read-JsonDict (Join-Path $here 'skills-headings.ru.json')
+$uiDict   = Read-JsonDict (Join-Path $here 'ui-phrases.ru.json')
 
 $added = 0
-foreach ($src in @($descDict, $headDict)) {
+foreach ($src in @($descDict, $headDict, $uiDict)) {
     foreach ($k in $src.Keys) {
         if (-not $custom.ContainsKey($k)) { $added++ }
         $custom[$k] = $src[$k]
