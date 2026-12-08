@@ -1,0 +1,155 @@
+﻿# Синхронизация русского перевода скиллов и плагинов Antigravity (Вариант 2)
+# Файлы SKILL.md на диске НЕ изменяются — ИИ-агент продолжает читать оригиналы на английском.
+# Запуск: powershell -NoProfile -ExecutionPolicy Bypass -File sync-skills-ru.ps1
+$ErrorActionPreference = 'Stop'
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+
+$langpackDir = Join-Path $env:USERPROFILE '.antigravity-langpack'
+$dictDir     = Join-Path $langpackDir 'dict'
+$customPath  = Join-Path $dictDir 'custom.ru.json'
+$injectorPath = Join-Path $langpackDir 'src\injector.js'
+$injectorBak  = "$injectorPath.ru-skills-backup"
+$baseRuPath  = Join-Path $dictDir 'base.ru.json'
+
+if (-not (Test-Path $langpackDir)) {
+    throw "Не найден установленный antigravity-langpack в $langpackDir"
+}
+
+Add-Type -AssemblyName System.Web.Extensions
+$ser = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+$ser.MaxJsonLength = [int]::MaxValue
+
+function Read-JsonDict([string]$path) {
+    $d = New-Object 'System.Collections.Generic.Dictionary[string,string]' ([StringComparer]::Ordinal)
+    if (-not (Test-Path $path)) { return $d }
+    $raw = [IO.File]::ReadAllText($path, $utf8).Trim()
+    if (-not $raw) { return $d }
+    $obj = $ser.DeserializeObject($raw)
+    if ($obj -is [System.Collections.IDictionary]) {
+        foreach ($k in $obj.Keys) {
+            $v = $obj[$k]
+            if ($null -ne $v) { $d[[string]$k] = [string]$v }
+        }
+    }
+    return $d
+}
+
+function Get-YamlDesc([string]$raw) {
+    if ($raw -notmatch '(?s)^---\r?\n(.*?)\r?\n---') { return '' }
+    $lines = $Matches[1] -split '\r?\n'
+    $collecting = $false; $buf = @()
+    foreach ($ln in $lines) {
+        if (-not $collecting) {
+            if ($ln -match '^description:\s*(.*)$') {
+                $rest = $Matches[1].Trim()
+                if ($rest -in @('>', '>-', '|', '|-')) { $collecting = $true; continue }
+                $collecting = $true
+                if ($rest) { $buf += $rest }
+            }
+        } else {
+            if ($ln -match '^[A-Za-z0-9_-]+:\s*') { break }
+            $t = $ln.Trim()
+            if ($t) { $buf += $t }
+        }
+    }
+    $d = ($buf -join ' ').Trim()
+    if (($d.StartsWith('"') -and $d.EndsWith('"')) -or ($d.StartsWith("'") -and $d.EndsWith("'"))) {
+        $d = $d.Substring(1, $d.Length - 2)
+    }
+    return $d
+}
+
+# 1. Объединяем словари (описания скиллов + заголовки разделов) в custom.ru.json
+$custom   = Read-JsonDict $customPath
+$baseRu   = Read-JsonDict $baseRuPath
+$descDict = Read-JsonDict (Join-Path $here 'skills-descriptions.ru.json')
+$headDict = Read-JsonDict (Join-Path $here 'skills-headings.ru.json')
+
+$added = 0
+foreach ($src in @($descDict, $headDict)) {
+    foreach ($k in $src.Keys) {
+        if (-not $custom.ContainsKey($k)) { $added++ }
+        $custom[$k] = $src[$k]
+    }
+}
+
+$sb = New-Object System.Text.StringBuilder
+[void]$sb.AppendLine('{')
+$keys = @($custom.Keys)
+for ($i = 0; $i -lt $keys.Count; $i++) {
+    $k = $keys[$i]
+    $comma = if ($i -lt $keys.Count - 1) { ',' } else { '' }
+    [void]$sb.AppendLine("  $($ser.Serialize($k)): $($ser.Serialize($custom[$k]))$comma")
+}
+[void]$sb.AppendLine('}')
+[IO.File]::WriteAllText($customPath, $sb.ToString(), $utf8)
+
+# 2. Включаем визуальный перевод внутри окна просмотра скиллов (без затрагивания чата и кода)
+$markerBegin = '/* ANTIGRAVITY_SKILLS_RU_BEGIN */'
+$injText = [IO.File]::ReadAllText($injectorPath, $utf8)
+if (-not $injText.Contains($markerBegin)) {
+    if (-not (Test-Path $injectorBak)) {
+        Copy-Item $injectorPath $injectorBak -Force
+    }
+    $targetOld = "      } else if (el.closest(MARKDOWN_CONTAINER_SEL)) {`n        skip = !isInsideNotificationToast(el);"
+    $targetOldCrLf = $targetOld -replace "`n", "`r`n"
+    $helper = @"
+    $markerBegin
+    function isInsideSkillMarkdown(el) {
+      if (!el || typeof el.closest !== 'function') return false;
+      if (el.closest('[data-testid*="message"], [data-testid*="turn"], [data-testid*="conversation"], [data-testid*="chat"], .monaco-editor, .xterm')) {
+        return false;
+      }
+      return Boolean(el.closest(MARKDOWN_CONTAINER_SEL));
+    }
+    /* ANTIGRAVITY_SKILLS_RU_END */
+    function isSkippedElement(el) {
+"@
+    if ($injText.Contains('    function isSkippedElement(el) {') -and ($injText.Contains($targetOld) -or $injText.Contains($targetOldCrLf))) {
+        $injText = $injText.Replace('    function isSkippedElement(el) {', $helper)
+        $injText = $injText.Replace('skip = !isInsideNotificationToast(el);', 'skip = !isInsideNotificationToast(el) && !isInsideSkillMarkdown(el);')
+        [IO.File]::WriteAllText($injectorPath, $injText, $utf8)
+        Write-Host 'Патч просмотра скиллов применён к injector.js (сделан бэкап).' -ForegroundColor Green
+    } else {
+        Write-Host 'Предупреждение: структура injector.js изменилась, применён только словарь описаний.' -ForegroundColor Yellow
+    }
+} else {
+    Write-Host 'Патч просмотра скиллов уже активен.'
+}
+
+# 3. Проверяем, появились ли новые непереведённые скиллы/плагины
+$untranslated = New-Object 'System.Collections.Generic.Dictionary[string,string]' ([StringComparer]::Ordinal)
+$skillFiles = @(
+    Get-ChildItem (Join-Path $env:USERPROFILE '.gemini\config\plugins') -Recurse -Filter 'SKILL.md' -ErrorAction SilentlyContinue
+    Get-ChildItem (Join-Path $env:USERPROFILE '.gemini\antigravity\builtin\skills') -Recurse -Filter 'SKILL.md' -ErrorAction SilentlyContinue
+)
+foreach ($f in $skillFiles) {
+    $d = Get-YamlDesc ([IO.File]::ReadAllText($f.FullName, $utf8))
+    if ($d -and -not $baseRu.ContainsKey($d) -and -not $custom.ContainsKey($d)) {
+        $untranslated[$d] = ''
+    }
+}
+$pluginFiles = Get-ChildItem (Join-Path $env:USERPROFILE '.gemini\config\plugins') -Recurse -Filter 'plugin.json' -ErrorAction SilentlyContinue
+foreach ($pf in $pluginFiles) {
+    try {
+        $pj = $ser.DeserializeObject([IO.File]::ReadAllText($pf.FullName, $utf8))
+        if ($pj -and $pj['description']) {
+            $d = [string]$pj['description']
+            if ($d -and -not $baseRu.ContainsKey($d) -and -not $custom.ContainsKey($d)) {
+                $untranslated[$d] = ''
+            }
+        }
+    } catch {}
+}
+
+$untranslatedPath = Join-Path $here 'untranslated-skills.json'
+if ($untranslated.Count -gt 0) {
+    [IO.File]::WriteAllText($untranslatedPath, $ser.Serialize($untranslated), $utf8)
+    Write-Host "Найдено новых непереведённых описаний: $($untranslated.Count) -> $untranslatedPath" -ForegroundColor Yellow
+} else {
+    if (Test-Path $untranslatedPath) { Remove-Item $untranslatedPath -Force }
+    Write-Host 'Все установленные скиллы и плагины переведены (новых непереведённых нет).' -ForegroundColor Green
+}
+
+Write-Host "Готово! В custom.ru.json всего фраз: $($custom.Count) (добавлено/обновлено: $added)." -ForegroundColor Cyan
