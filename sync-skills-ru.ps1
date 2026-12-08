@@ -86,16 +86,18 @@ for ($i = 0; $i -lt $keys.Count; $i++) {
 [void]$sb.AppendLine('}')
 [IO.File]::WriteAllText($customPath, $sb.ToString(), $utf8)
 
-# 2. Включаем визуальный перевод внутри окна просмотра скиллов (без затрагивания чата и кода)
+# 2. Включаем визуальный перевод внутри окна просмотра скиллов и динамических фраз подтверждения
 $markerBegin = '/* ANTIGRAVITY_SKILLS_RU_BEGIN */'
+$dynMarker   = '/* ANTIGRAVITY_CONFIRM_RU_BEGIN */'
+if (Test-Path $injectorBak) {
+    Copy-Item $injectorBak $injectorPath -Force
+} else {
+    Copy-Item $injectorPath $injectorBak -Force
+}
 $injText = [IO.File]::ReadAllText($injectorPath, $utf8)
-if (-not $injText.Contains($markerBegin)) {
-    if (-not (Test-Path $injectorBak)) {
-        Copy-Item $injectorPath $injectorBak -Force
-    }
-    $targetOld = "      } else if (el.closest(MARKDOWN_CONTAINER_SEL)) {`n        skip = !isInsideNotificationToast(el);"
-    $targetOldCrLf = $targetOld -replace "`n", "`r`n"
-    $helper = @"
+$targetOld = "      } else if (el.closest(MARKDOWN_CONTAINER_SEL)) {`n        skip = !isInsideNotificationToast(el);"
+$targetOldCrLf = $targetOld -replace "`n", "`r`n"
+$helper = @"
     $markerBegin
     function isInsideSkillMarkdown(el) {
       if (!el || typeof el.closest !== 'function') return false;
@@ -107,16 +109,34 @@ if (-not $injText.Contains($markerBegin)) {
     /* ANTIGRAVITY_SKILLS_RU_END */
     function isSkippedElement(el) {
 "@
-    if ($injText.Contains('    function isSkippedElement(el) {') -and ($injText.Contains($targetOld) -or $injText.Contains($targetOldCrLf))) {
-        $injText = $injText.Replace('    function isSkippedElement(el) {', $helper)
-        $injText = $injText.Replace('skip = !isInsideNotificationToast(el);', 'skip = !isInsideNotificationToast(el) && !isInsideSkillMarkdown(el);')
-        [IO.File]::WriteAllText($injectorPath, $injText, $utf8)
-        Write-Host 'Патч просмотра скиллов применён к injector.js (сделан бэкап).' -ForegroundColor Green
-    } else {
-        Write-Host 'Предупреждение: структура injector.js изменилась, применён только словарь описаний.' -ForegroundColor Yellow
+$dynTarget = '  function translateDynamicPattern(trimmed, pat, dict, lowerMultiWordDict, locale = '''') {'
+$dynPatch = @"
+  function translateDynamicPattern(trimmed, pat, dict, lowerMultiWordDict, locale = '') {
+    $dynMarker
+    if (locale === 'ru') {
+      let cm;
+      if ((cm = trimmed.match(/^Yes,\s+and\s+always\s+allow\s+(.+?)\s+in\s+this\s+conversation$/i))) {
+        return 'Да, и всегда разрешать ' + cm[1].trim() + ' в этом диалоге';
+      }
+      if ((cm = trimmed.match(/^Yes,\s+and\s+always\s+allow\s+(.+)$/i))) {
+        return 'Да, и всегда разрешать ' + cm[1].trim();
+      }
+      if ((cm = trimmed.match(/^Allow\s+(.+?)(\?)?$/i)) && cm[1].length <= 120) {
+        return 'Разрешить ' + cm[1].trim() + (cm[2] || '');
+      }
     }
+    /* ANTIGRAVITY_CONFIRM_RU_END */
+"@
+if ($injText.Contains('    function isSkippedElement(el) {') -and ($injText.Contains($targetOld) -or $injText.Contains($targetOldCrLf))) {
+    $injText = $injText.Replace('    function isSkippedElement(el) {', $helper)
+    $injText = $injText.Replace('skip = !isInsideNotificationToast(el);', 'skip = !isInsideNotificationToast(el) && !isInsideSkillMarkdown(el);')
+    if ($injText.Contains($dynTarget)) {
+        $injText = $injText.Replace($dynTarget, $dynPatch)
+    }
+    [IO.File]::WriteAllText($injectorPath, $injText, $utf8)
+    Write-Host 'Патч просмотра скиллов и фраз подтверждения применён к injector.js.' -ForegroundColor Green
 } else {
-    Write-Host 'Патч просмотра скиллов уже активен.'
+    Write-Host 'Предупреждение: структура injector.js изменилась, применён только словарь описаний.' -ForegroundColor Yellow
 }
 
 # 3. Проверяем, появились ли новые непереведённые скиллы/плагины
