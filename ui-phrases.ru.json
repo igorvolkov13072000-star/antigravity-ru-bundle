@@ -32,5 +32,18 @@
   "Connection is secure. View site information": "Соединение защищено. Сведения о сайте",
   "Loading subagent...": "Загрузка субагента...",
   "Open Mermaid diagram preview": "Открыть предпросмотр диаграммы Mermaid",
-  "Stop Recording and Send": "Остановить запись и отправить"
+  "Stop Recording and Send": "Остановить запись и отправить",
+  "Artifact": "Артефакт",
+  "Asked": "Задан вопрос",
+  "Asking": "Запрос ввода",
+  "Collapse Questionnaire": "Свернуть опрос",
+  "Loading older messages…": "Загрузка старых сообщений…",
+  "Loading older messages...": "Загрузка старых сообщений...",
+  "Other (write your answer)": "Другое (напишите свой ответ)",
+  "Send Message Enter": "Отправить сообщение Enter",
+  "Subagent": "Субагент",
+  "Subagent Conversation": "Диалог субагента",
+  "Subagent Conversation header": "Заголовок диалога субагента",
+  "You're viewing a blank page. View site information": "Вы просматриваете пустую страницу. Сведения о сайте",
+  "Your connection to this site is not secure. View site information": "Подключение к этому сайту не защищено. Сведения о сайте"
 }
