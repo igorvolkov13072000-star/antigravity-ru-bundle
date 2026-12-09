@@ -148,6 +148,10 @@ $dynPatch = @"
       if ((cm = trimmed.match(/^(\d+)\s+browser\s+steps?$/i))) {
         return cm[1] + ' ' + selectPluralForm(cm[1], ['шаг браузера', 'шага браузера', 'шагов браузера']);
       }
+      if ((cm = trimmed.match(/^(Show|Hide)\s+(\d+)\s+browser\s+steps?$/i))) {
+        const verb = cm[1].toLowerCase() === 'hide' ? 'Скрыть ' : 'Показать ';
+        return verb + cm[2] + ' ' + selectPluralForm(cm[2], ['шаг браузера', 'шага браузера', 'шагов браузера']);
+      }
       if ((cm = trimmed.match(/^Using\s+browser\s*(?:·|\u00b7)\s*(.+)$/i))) {
         return 'Использую браузер · ' + cm[1].trim();
       }
