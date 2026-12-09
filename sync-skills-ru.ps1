@@ -154,6 +154,18 @@ $dynPatch = @"
       if ((cm = trimmed.match(/^(?:·\s*)?Exited\s+with\s+code\s+(-?\d+)\.?$/i))) {
         return (trimmed.startsWith('·') ? '· ' : '') + 'Завершено с кодом ' + cm[1];
       }
+      if ((cm = trimmed.match(/^Select\s+project,\s*current:\s*(.+)$/i))) {
+        return 'Выбор проекта, текущий: ' + lookupTerm(cm[1].trim());
+      }
+      if ((cm = trimmed.match(/^Where\s+the\s+agent\s+runs,\s*current:\s*(.+)$/i))) {
+        return 'Где работает агент, сейчас: ' + lookupTerm(cm[1].trim());
+      }
+      if ((cm = trimmed.match(/^(\d+)\/(\d+)\s+steps?(?:\s*·\s*(\d+)\s+failed)?(?:\.\s*(Show|Hide)\s+plan)?$/i))) {
+        let out = cm[1] + '/' + cm[2] + ' ' + selectPluralForm(cm[2], ['шаг', 'шага', 'шагов']);
+        if (cm[3]) out += ' · ' + cm[3] + ' с ошибкой';
+        if (cm[4]) out += '. ' + (cm[4].toLowerCase() === 'show' ? 'Показать план' : 'Скрыть план');
+        return out;
+      }
       if ((cm = trimmed.match(/^(\d+)\s+browser\s+steps?$/i))) {
         return cm[1] + ' ' + selectPluralForm(cm[1], ['шаг браузера', 'шага браузера', 'шагов браузера']);
       }
