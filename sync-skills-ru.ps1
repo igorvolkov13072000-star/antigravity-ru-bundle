@@ -171,6 +171,12 @@ $dynPatch = @"
       if ((cm = trimmed.match(/^Voice\s+speed,\s*([0-9.]+x)$/i))) {
         return 'Скорость голоса, ' + cm[1];
       }
+      if ((cm = trimmed.match(/^Good\s+to\s+see\s+you,\s*(.+?)\.\s+What['\u2019]s\s+next\?$/i))) {
+        return 'Рад вас видеть, ' + cm[1].trim() + '. Что дальше?';
+      }
+      if ((cm = trimmed.match(/^Good\s+to\s+see\s+you\.\s+What['\u2019]s\s+next\?$/i))) {
+        return 'Рад вас видеть. Что дальше?';
+      }
       if ((cm = trimmed.match(/^(\d+)\s+browser\s+steps?$/i))) {
         return cm[1] + ' ' + selectPluralForm(cm[1], ['шаг браузера', 'шага браузера', 'шагов браузера']);
       }
