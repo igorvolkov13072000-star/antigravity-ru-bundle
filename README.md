@@ -12,7 +12,7 @@
 
 ## Что именно переводится
 
-1. **Весь интерфейс Antigravity (3 000+ фраз):** меню, настройки, боковая панель, кнопки, контекстные меню, статусы задач — на базе [`antigravity-langpack`](https://github.com/CHANPAJN/antigravity-langpack).
+1. **Весь интерфейс Antigravity (3 170+ фраз):** меню (включая `File` → *Файл*, `Version` → *Версия*), настройки, боковая панель, кнопки подтверждения команд и URL, шаги браузерного субагента, просмотр артефактов, контекстные меню и статусы задач — на базе [`antigravity-langpack`](https://github.com/CHANPAJN/antigravity-langpack).
 2. **Карточки и описания всех установленных скиллов и плагинов (96+ описаний):**
    - Google Workspace (`gmail`, `gcalendar`, `gdocs`, `gdrive`, `gslides`)
    - Firebase (`firebase_basics`, `firebase_auth_basics`, `firebase_firestore`, `firebase_hosting_basics` и др.)
