@@ -136,6 +136,15 @@ $dynPatch = @"
       if ((cm = trimmed.match(/^Version\s+([0-9][0-9.\-+a-zA-Z]*)$/i))) {
         return 'Версия ' + cm[1];
       }
+      if ((cm = trimmed.match(/^Fold\s+lines\s+(\d+[-–]\d+)$/i))) {
+        return 'Свернуть строки ' + cm[1];
+      }
+      if ((cm = trimmed.match(/^More\s+options\s+for\s+(.+)$/i))) {
+        return 'Другие действия для ' + cm[1].trim();
+      }
+      if ((cm = trimmed.match(/^Started\s+(.+)$/)) && cm[1].length <= 80) {
+        return 'Запущен: ' + cm[1].trim();
+      }
       if ((cm = trimmed.match(/^(\d+)\s+browser\s+steps?$/i))) {
         return cm[1] + ' ' + selectPluralForm(cm[1], ['шаг браузера', 'шага браузера', 'шагов браузера']);
       }
