@@ -177,6 +177,17 @@ $dynPatch = @"
       if ((cm = trimmed.match(/^Good\s+to\s+see\s+you\.\s+What['\u2019]s\s+next\?$/i))) {
         return 'Рад вас видеть. Что дальше?';
       }
+      if ((cm = trimmed.match(/^You\s+have\s+hit\s+your\s+(weekly|daily|monthly|\d+-hour)\s+limit,\s*it\s+refreshes\s+in\s+(.+?)\.\s*If\s+on\s+a\s+supported\s+paid\s+plan,\s*you\s+can\s+use\s+AI\s+credits\s+in\s+the\s+interim\s+or\s+upgrade\s+to\s+a\s+higher\s+tier\.?$/i))) {
+        const pMap = { weekly: 'недельный', daily: 'дневной', monthly: 'месячный' };
+        const pWord = pMap[cm[1].toLowerCase()] || (cm[1].replace(/-hour$/i, '-часовой'));
+        return 'Вы исчерпали ' + pWord + ' лимит, он обновится через ' + formatDurationLocalized(cm[2], pat) + '. На поддерживаемом платном тарифе можно пока использовать AI-кредиты или перейти на более высокий план.';
+      }
+      if ((cm = trimmed.match(/^You\s+have\s+hit\s+your\s+(weekly|daily|monthly|\d+-hour)\s+limit,\s*the\s+(\d+-hour)\s+limit\s+does\s+not\s+currently\s+apply\.\s*Your\s+(?:weekly|daily|monthly)\s+limit\s+will\s+fully\s+refresh\s+in\s+(.+?)\.?$/i))) {
+        const pMap = { weekly: 'недельный', daily: 'дневной', monthly: 'месячный' };
+        const pWord = pMap[cm[1].toLowerCase()] || (cm[1].replace(/-hour$/i, '-часовой'));
+        const subLim = cm[2].replace(/-hour$/i, '-часовой');
+        return 'Вы исчерпали ' + pWord + ' лимит, ' + subLim + ' лимит сейчас не действует. Полное обновление через ' + formatDurationLocalized(cm[3], pat) + '.';
+      }
       if ((cm = trimmed.match(/^(\d+)\s+browser\s+steps?$/i))) {
         return cm[1] + ' ' + selectPluralForm(cm[1], ['шаг браузера', 'шага браузера', 'шагов браузера']);
       }
