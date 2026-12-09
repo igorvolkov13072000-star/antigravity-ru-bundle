@@ -28,5 +28,9 @@
   "Implementation Plan": "План реализации",
   "Walkthrough": "Пошаговый разбор",
   "View Diff": "Показать изменения",
-  "Unknown: Agent execution terminated due to error.": "Неизвестная ошибка: выполнение агента прервано из-за сбоя."
+  "Unknown: Agent execution terminated due to error.": "Неизвестная ошибка: выполнение агента прервано из-за сбоя.",
+  "Connection is secure. View site information": "Соединение защищено. Сведения о сайте",
+  "Loading subagent...": "Загрузка субагента...",
+  "Open Mermaid diagram preview": "Открыть предпросмотр диаграммы Mermaid",
+  "Stop Recording and Send": "Остановить запись и отправить"
 }
