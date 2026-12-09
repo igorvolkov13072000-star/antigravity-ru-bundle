@@ -121,6 +121,15 @@ $dynPatch = @"
       if ((cm = trimmed.match(/^Yes,\s+and\s+always\s+allow\s+(.+)$/i))) {
         return 'Да, и всегда разрешать ' + cm[1].trim();
       }
+      if ((cm = trimmed.match(/^Yes,\s+always\s+allow\s+(.+)$/i))) {
+        return 'Да, всегда разрешать ' + cm[1].trim();
+      }
+      if ((cm = trimmed.match(/^Yes,\s+allow\s+(.+?)\s+in\s+this\s+conversation$/i))) {
+        return 'Да, разрешить ' + cm[1].trim() + ' в этом диалоге';
+      }
+      if ((cm = trimmed.match(/^Allow\s+executing\s+actions\s+on\s+this\s+URL\??$/i))) {
+        return 'Разрешить выполнение действий на этом URL?';
+      }
       if ((cm = trimmed.match(/^Allow\s+(.+?)(\?)?$/i)) && cm[1].length <= 120) {
         return 'Разрешить ' + cm[1].trim() + (cm[2] || '');
       }
