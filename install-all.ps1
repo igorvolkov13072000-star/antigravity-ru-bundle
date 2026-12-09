@@ -27,7 +27,7 @@ if ($hasLocalFiles) {
         if (Test-Path $src) { Copy-Item $src (Join-Path $skillsDst $f) -Force }
     }
 } else {
-    if ($RepoSlug -eq 'igorvolkov13072000-star/antigravity-ru-bundle') {
+    if (-not $RepoSlug) {
         throw 'Не указан адрес репозитория ($env:AGY_SKILLS_REPO).'
     }
     $tmpZip = Join-Path ([IO.Path]::GetTempPath()) ("agy-skills-ru-" + [Guid]::NewGuid().ToString('N') + '.zip')
