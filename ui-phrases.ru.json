@@ -51,5 +51,13 @@
   "(opens in your browser)": "(откроется в вашем браузере)",
   "Google AI Studio API Keys Usage": "Использование API-ключей Google AI Studio",
   "Upgrade to AI Ultra": "Перейти на AI Ultra",
-  "Submit (↵)": "Отправить (↵)"
+  "Submit (↵)": "Отправить (↵)",
+  "Additional details": "Дополнительные сведения",
+  "Agent execution terminated due to error.": "Выполнение агента прервано из-за ошибки.",
+  "Click to learn more about sources": "Нажмите, чтобы узнать больше об источниках",
+  "No Project": "Без проекта",
+  "This Computer": "Этот компьютер",
+  "Switch to RTL text direction": "Переключить направление текста справа налево (RTL)",
+  "Show plan": "Показать план",
+  "Hide plan": "Скрыть план"
 }
