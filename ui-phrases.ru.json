@@ -45,5 +45,8 @@
   "Subagent Conversation": "Диалог субагента",
   "Subagent Conversation header": "Заголовок диалога субагента",
   "You're viewing a blank page. View site information": "Вы просматриваете пустую страницу. Сведения о сайте",
-  "Your connection to this site is not secure. View site information": "Подключение к этому сайту не защищено. Сведения о сайте"
+  "Your connection to this site is not secure. View site information": "Подключение к этому сайту не защищено. Сведения о сайте",
+  "(opens in your browser)": "(откроется в вашем браузере)",
+  "Google AI Studio API Keys Usage": "Использование API-ключей Google AI Studio",
+  "Upgrade to AI Ultra": "Перейти на AI Ultra"
 }
