@@ -133,6 +133,9 @@ $dynPatch = @"
       if ((cm = trimmed.match(/^Allow\s+(.+?)(\?)?$/i)) && cm[1].length <= 120) {
         return 'Разрешить ' + cm[1].trim() + (cm[2] || '');
       }
+      if ((cm = trimmed.match(/^Version\s+([0-9][0-9.\-+a-zA-Z]*)$/i))) {
+        return 'Версия ' + cm[1];
+      }
       if ((cm = trimmed.match(/^(\d+)\s+browser\s+steps?$/i))) {
         return cm[1] + ' ' + selectPluralForm(cm[1], ['шаг браузера', 'шага браузера', 'шагов браузера']);
       }
