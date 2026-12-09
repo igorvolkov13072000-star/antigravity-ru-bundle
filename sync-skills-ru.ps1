@@ -115,8 +115,8 @@ $dynPatch = @"
     $dynMarker
     if (locale === 'ru') {
       let cm;
-      if ((cm = trimmed.match(/^Yes,\s+and\s+always\s+allow\s+(.+?)\s+in\s+this\s+conversation$/i))) {
-        return 'Да, и всегда разрешать ' + cm[1].trim() + ' в этом диалоге';
+      if ((cm = trimmed.match(/^Yes,\s+and\s+always\s+allow(?:\s+(.+?))?\s+in\s+this\s+conversation$/i))) {
+        return cm[1] ? 'Да, и всегда разрешать ' + cm[1].trim() + ' в этом диалоге' : 'Да, и всегда разрешать в этом диалоге';
       }
       if ((cm = trimmed.match(/^Yes,\s+and\s+always\s+allow\s+(.+)$/i))) {
         return 'Да, и всегда разрешать ' + cm[1].trim();
