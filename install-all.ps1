@@ -1,4 +1,4 @@
-﻿# Полная установка русского языка для Antigravity + перевод всех скиллов и плагинов
+# Полная установка русского языка для Antigravity + перевод всех скиллов и плагинов
 # Запуск одной строкой (или локально через install.cmd):
 $ErrorActionPreference = 'Stop'
 $RepoSlug = if ($env:AGY_SKILLS_REPO) { $env:AGY_SKILLS_REPO } else { 'igorvolkov13072000-star/antigravity-ru-bundle' }
