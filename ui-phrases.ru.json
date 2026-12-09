@@ -21,5 +21,12 @@
   "Open more actions menu": "Открыть меню действий",
   "Dismiss alert": "Закрыть уведомление",
   "Using browser": "Использую браузер",
-  "File": "Файл"
+  "File": "Файл",
+  "Artifact Viewer": "Просмотр артефактов",
+  "Artifact Viewer header": "Заголовок просмотра артефактов",
+  "Fold code block": "Свернуть блок кода",
+  "Implementation Plan": "План реализации",
+  "Walkthrough": "Пошаговый разбор",
+  "View Diff": "Показать изменения",
+  "Unknown: Agent execution terminated due to error.": "Неизвестная ошибка: выполнение агента прервано из-за сбоя."
 }
