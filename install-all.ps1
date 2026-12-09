@@ -1,5 +1,3 @@
-# Полная установка русского языка для Antigravity + перевод всех скиллов и плагинов
-# Запуск одной строкой (или локально через install.cmd):
 $ErrorActionPreference = 'Stop'
 $RepoSlug = if ($env:AGY_SKILLS_REPO) { $env:AGY_SKILLS_REPO } else { 'igorvolkov13072000-star/antigravity-ru-bundle' }
 $here = if ($MyInvocation.MyCommand.Path) { Split-Path -Parent $MyInvocation.MyCommand.Path } else { (Get-Location).Path }
@@ -7,17 +5,17 @@ $here = if ($MyInvocation.MyCommand.Path) { Split-Path -Parent $MyInvocation.MyC
 $langpackDir = Join-Path $env:USERPROFILE '.antigravity-langpack'
 $skillsDst   = Join-Path $env:USERPROFILE '.antigravity-skills-ru'
 
-Write-Host '=== Шаг 1/2: Установка базового русификатора Antigravity (antigravity-langpack) ===' -ForegroundColor Cyan
+Write-Host '=== Step 1/2: Installing antigravity-langpack (ru) ===' -ForegroundColor Cyan
 if (-not (Test-Path (Join-Path $langpackDir 'cli.mjs'))) {
     $env:AGY_LANG = 'ru'
     Invoke-Expression (Invoke-RestMethod -UseBasicParsing 'https://raw.githubusercontent.com/CHANPAJN/antigravity-langpack/main/install.ps1')
 } else {
-    Write-Host 'Базовый русификатор уже установлен, включаю русский язык...'
+    Write-Host '[antigravity-ru] Base langpack already installed, switching locale to ru...'
     & (Join-Path $langpackDir '.runtime\node\node.exe') --disable-warning=ExperimentalWarning (Join-Path $langpackDir 'cli.mjs') lang ru
 }
 
 Write-Host ''
-Write-Host '=== Шаг 2/2: Установка русского перевода скиллов и плагинов ===' -ForegroundColor Cyan
+Write-Host '=== Step 2/2: Installing Russian skills and UI phrases ===' -ForegroundColor Cyan
 New-Item -ItemType Directory -Path $skillsDst -Force | Out-Null
 
 $hasLocalFiles = Test-Path (Join-Path $here 'skills-descriptions.ru.json')
@@ -27,9 +25,6 @@ if ($hasLocalFiles) {
         if (Test-Path $src) { Copy-Item $src (Join-Path $skillsDst $f) -Force }
     }
 } else {
-    if (-not $RepoSlug) {
-        throw 'Не указан адрес репозитория ($env:AGY_SKILLS_REPO).'
-    }
     $tmpZip = Join-Path ([IO.Path]::GetTempPath()) ("agy-skills-ru-" + [Guid]::NewGuid().ToString('N') + '.zip')
     $tmpExt = Join-Path ([IO.Path]::GetTempPath()) ("agy-skills-ru-ext-" + [Guid]::NewGuid().ToString('N'))
     try {
@@ -49,4 +44,4 @@ if ($hasLocalFiles) {
 powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $skillsDst 'sync-skills-ru.ps1')
 
 Write-Host ''
-Write-Host 'Готово! Если Antigravity была открыта без порта отладки — закройте её и запустите снова через ярлык.' -ForegroundColor Green
+Write-Host 'Done! Restart Antigravity via its shortcut to activate the Russian UI.' -ForegroundColor Green
