@@ -6,6 +6,8 @@
   "Yes, allow this time": "Да, разрешить в этот раз",
   "Yes, allow once": "Да, разрешить один раз",
   "Yes, and always allow": "Да, и всегда разрешать",
+  "Yes, and always allow in this conversation": "Да, и всегда разрешать в этом диалоге",
+  "Yes, allow in this conversation": "Да, разрешить в этом диалоге",
   "Allow executing actions on this URL?": "Разрешить выполнение действий на этом URL?",
   "executing actions on this URL": "выполнение действий на этом URL",
   "Allow visiting this URL?": "Разрешить переход на этот URL?",
