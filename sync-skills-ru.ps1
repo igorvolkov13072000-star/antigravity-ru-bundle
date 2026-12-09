@@ -63,12 +63,14 @@ function Get-YamlDesc([string]$raw) {
 # 1. Объединяем словари (описания скиллов + заголовки разделов) в custom.ru.json
 $custom   = Read-JsonDict $customPath
 $baseRu   = Read-JsonDict $baseRuPath
-$descDict = Read-JsonDict (Join-Path $here 'skills-descriptions.ru.json')
-$headDict = Read-JsonDict (Join-Path $here 'skills-headings.ru.json')
-$uiDict   = Read-JsonDict (Join-Path $here 'ui-phrases.ru.json')
+$descDict    = Read-JsonDict (Join-Path $here 'skills-descriptions.ru.json')
+$headDict    = Read-JsonDict (Join-Path $here 'skills-headings.ru.json')
+$uiDict      = Read-JsonDict (Join-Path $here 'ui-phrases.ru.json')
+$contentPath = Join-Path $here 'skills-content.ru.json'
+$contentDict = Read-JsonDict $contentPath
 
 $added = 0
-foreach ($src in @($descDict, $headDict, $uiDict)) {
+foreach ($src in @($descDict, $headDict, $uiDict, $contentDict)) {
     foreach ($k in $src.Keys) {
         if (-not $custom.ContainsKey($k)) { $added++ }
         $custom[$k] = $src[$k]
