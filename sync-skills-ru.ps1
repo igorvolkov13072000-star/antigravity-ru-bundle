@@ -145,6 +145,15 @@ $dynPatch = @"
       if ((cm = trimmed.match(/^Started\s+(.+)$/)) && cm[1].length <= 80) {
         return 'Запущен: ' + cm[1].trim();
       }
+      if ((cm = trimmed.match(/^Thinking\s+\((\d+[smh]?)\)(…|\.\.\.)?$/i))) {
+        return 'Размышляю (' + cm[1] + ')' + (cm[2] || '');
+      }
+      if ((cm = trimmed.match(/^(\d+)\s+questions?$/i))) {
+        return cm[1] + ' ' + selectPluralForm(cm[1], ['вопрос', 'вопроса', 'вопросов']);
+      }
+      if ((cm = trimmed.match(/^(?:·\s*)?Exited\s+with\s+code\s+(-?\d+)\.?$/i))) {
+        return (trimmed.startsWith('·') ? '· ' : '') + 'Завершено с кодом ' + cm[1];
+      }
       if ((cm = trimmed.match(/^(\d+)\s+browser\s+steps?$/i))) {
         return cm[1] + ' ' + selectPluralForm(cm[1], ['шаг браузера', 'шага браузера', 'шагов браузера']);
       }
