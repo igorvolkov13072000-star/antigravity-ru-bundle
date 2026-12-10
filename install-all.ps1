@@ -19,10 +19,16 @@ Write-Host '=== Step 2/2: Installing Russian skills and UI phrases ===' -Foregro
 New-Item -ItemType Directory -Path $skillsDst -Force | Out-Null
 
 $hasLocalFiles = Test-Path (Join-Path $here 'skills-descriptions.ru.json')
+$userSkillsDst = Join-Path $env:USERPROFILE '.gemini\config\skills'
 if ($hasLocalFiles) {
     foreach ($f in 'skills-descriptions.ru.json', 'skills-headings.ru.json', 'skills-content.ru.json', 'ui-phrases.ru.json', 'sync-skills-ru.ps1', 'uninstall-skills-ru.ps1', 'uninstall-antigravity-all.ps1', 'install-all.ps1', 'install.cmd') {
         $src = Join-Path $here $f
         if (Test-Path $src) { Copy-Item $src (Join-Path $skillsDst $f) -Force }
+    }
+    $localSkills = Join-Path $here 'skills'
+    if (Test-Path $localSkills) {
+        New-Item -ItemType Directory -Path $userSkillsDst -Force | Out-Null
+        Copy-Item (Join-Path $localSkills '*') $userSkillsDst -Recurse -Force
     }
 } else {
     $tmpZip = Join-Path ([IO.Path]::GetTempPath()) ("agy-skills-ru-" + [Guid]::NewGuid().ToString('N') + '.zip')
@@ -34,6 +40,11 @@ if ($hasLocalFiles) {
         foreach ($f in 'skills-descriptions.ru.json', 'skills-headings.ru.json', 'skills-content.ru.json', 'ui-phrases.ru.json', 'sync-skills-ru.ps1', 'uninstall-skills-ru.ps1', 'uninstall-antigravity-all.ps1', 'install-all.ps1', 'install.cmd') {
             $src = Join-Path $inner.FullName $f
             if (Test-Path $src) { Copy-Item $src (Join-Path $skillsDst $f) -Force }
+        }
+        $repoSkills = Join-Path $inner.FullName 'skills'
+        if (Test-Path $repoSkills) {
+            New-Item -ItemType Directory -Path $userSkillsDst -Force | Out-Null
+            Copy-Item (Join-Path $repoSkills '*') $userSkillsDst -Recurse -Force
         }
     } finally {
         Remove-Item $tmpZip -Force -ErrorAction SilentlyContinue
