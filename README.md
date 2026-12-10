@@ -68,3 +68,10 @@ irm https://raw.githubusercontent.com/igorvolkov13072000-star/antigravity-ru-bun
   ```powershell
   powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.antigravity-skills-ru\uninstall-antigravity-all.ps1"
   ```
+
+---
+
+## Включённые навыки и авторство
+
+- **Перевод скиллов, словари интерфейса и скрипты установки (`antigravity-ru-bundle`):** собраны и настроены специально для этого бандла (на базе [`CHANPAJN/antigravity-langpack`](https://github.com/CHANPAJN/antigravity-langpack)).
+- **Навык [`handoff`](skills/handoff/SKILL.md)** (`/handoff` — сохранение выжимки диалога и готового промпта для перехода в новый чистый чат): оригинал взят из репозитория [**Matt Pocock — `mattpocock/skills`**](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) (лицензия **MIT**), с добавлением вывода готового текста для копирования в новый чат.
