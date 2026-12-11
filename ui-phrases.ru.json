@@ -71,5 +71,10 @@
   "Show snow": "Показать снег",
   "Skills Used": "Использованные навыки",
   "Skills used": "Использованные навыки",
-  "Send feedback or report a problem.": "Отправить отзыв или сообщить о проблеме."
+  "Send feedback or report a problem.": "Отправить отзыв или сообщить о проблеме.",
+  "Branched from conversation": "Создано как ветка от диалога",
+  "Artifacts were not copied, so this conversation's artifact directory starts out empty:": "Артефакты не были скопированы, поэтому папка артефактов этого диалога изначально пуста:",
+  "The source's artifact directory held more than 256 MiB or 2000 files, so it stays in the source conversation at": "Папка артефактов исходного диалога превышает 256 МиБ или 2000 файлов, поэтому она осталась в исходном диалоге по адресу",
+  "; deleting the source conversation deletes it.": "; при удалении исходного диалога она также удалится.",
+  "The source conversation's subagents were not branched with it; they remain there.": "Субагенты исходного диалога не переносились в ветку; они остались там."
 }
