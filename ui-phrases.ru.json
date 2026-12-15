@@ -82,5 +82,7 @@
   "Loading workspace plugins...": "Загрузка плагинов рабочей области...",
   "Refresh plan and quota": "Обновить план и квоту",
   "Scroll to Top": "Прокрутить вверх",
-  "Scroll to Bottom": "Прокрутить вниз"
+  "Scroll to Bottom": "Прокрутить вниз",
+  "Voice dictation error": "Ошибка голосовой диктовки",
+  "Voice dictation is temporarily busy or another session is active. Close other dictation sessions or try again in a moment.": "Голосовая диктовка временно занята или активна другая сессия. Закройте другие сеансы диктовки или попробуйте снова через несколько секунд."
 }
