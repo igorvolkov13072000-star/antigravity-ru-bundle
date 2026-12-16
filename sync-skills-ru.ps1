@@ -209,6 +209,12 @@ $dynPatch = @"
         rest = rest.replace(/^\s+on\s+(https?:\/\/\S+)/i, ' на $1').replace(/^\s+to\s+navigate\s+to\s+/i, ' для перехода на ');
         return 'Нажать ' + cm[1] + rest;
       }
+      if ((cm = trimmed.match(/^Your plan's baseline quota will refresh on\s+(.+?)\.\s*To continue using this model now,\s*enable AI Credit overages\.?$/i))) {
+        return 'Базовая квота вашего тарифа обновится ' + cm[1].trim() + '. Чтобы продолжить использовать эту модель сейчас, разрешите использование сверх лимита (AI Credit).';
+      }
+      if ((cm = trimmed.match(/^Your plan's baseline quota will refresh on\s+(.+?)(\.)?$/i))) {
+        return 'Базовая квота вашего тарифа обновится ' + cm[1].trim() + (cm[2] ? '.' : '');
+      }
     }
     /* ANTIGRAVITY_CONFIRM_RU_END */
 "@
