@@ -81,6 +81,16 @@ function stopDaemon() {
   } catch {}
 }
 
+function stopAdbServer() {
+  try {
+    execFileSync('taskkill', ['/IM', 'adb.exe', '/F'], {
+      windowsHide: true,
+      stdio: 'ignore',
+      timeout: 5000
+    });
+  } catch {}
+}
+
 function launchAntigravityApp(extraArgs) {
   const hasCdp = extraArgs.some((a) => /^--remote-debugging-port(?:=|$)/i.test(a));
   const finalArgs = hasCdp ? extraArgs : ['--remote-debugging-port=0', ...extraArgs];
@@ -157,6 +167,7 @@ async function main() {
     }
 
     stopDaemon();
+    stopAdbServer();
     removeMonitorLock();
     break;
   }
