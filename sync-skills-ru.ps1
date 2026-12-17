@@ -215,6 +215,15 @@ $dynPatch = @"
       if ((cm = trimmed.match(/^Your plan's baseline quota will refresh on\s+(.+?)(\.)?$/i))) {
         return 'Базовая квота вашего тарифа обновится ' + cm[1].trim() + (cm[2] ? '.' : '');
       }
+      if ((cm = trimmed.match(/^Preparing tool calls\s*\((\d+)\)$/i))) {
+        return 'Подготовка вызовов инструментов (' + cm[1] + ')';
+      }
+      if ((cm = trimmed.match(/^Context window about\s+(\d+)%\s+full,\s*compacted since the last response$/i))) {
+        return 'Контекстное окно заполнено примерно на ' + cm[1] + '%, сжато после последнего ответа';
+      }
+      if ((cm = trimmed.match(/^Model unavailable,\s*retrying in\s+(.+?)\s*\(attempt\s+(\d+\/\d+)\)$/i))) {
+        return 'Модель недоступна, повтор через ' + cm[1].trim() + ' (попытка ' + cm[2] + ')';
+      }
     }
     /* ANTIGRAVITY_CONFIRM_RU_END */
 "@
