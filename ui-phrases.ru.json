@@ -84,5 +84,15 @@
   "Scroll to Top": "Прокрутить вверх",
   "Scroll to Bottom": "Прокрутить вниз",
   "Voice dictation error": "Ошибка голосовой диктовки",
-  "Voice dictation is temporarily busy or another session is active. Close other dictation sessions or try again in a moment.": "Голосовая диктовка временно занята или активна другая сессия. Закройте другие сеансы диктовки или попробуйте снова через несколько секунд."
+  "Voice dictation is temporarily busy or another session is active. Close other dictation sessions or try again in a moment.": "Голосовая диктовка временно занята или активна другая сессия. Закройте другие сеансы диктовки или попробуйте снова через несколько секунд.",
+  "No artifacts generated": "Артефакты не созданы",
+  "Preparing tool calls": "Подготовка вызовов инструментов",
+  "Scroll turns down": "Прокрутить сообщения вниз",
+  "Scroll turns up": "Прокрутить сообщения вверх",
+  "This undo action will not make any code changes.": "Это действие отмены не внесёт изменений в код.",
+  "Turn the current work into a durable Notion page.": "Превратить текущую работу в страницу Notion.",
+  "Turn the current work into a trackable Notion database.": "Превратить текущую работу в отслеживаемую базу данных Notion.",
+  "User cancelled agent execution": "Пользователь отменил выполнение агента",
+  "Transcript": "Стенограмма",
+  "Analyzing transcript.jsonl": "Анализ transcript.jsonl"
 }
